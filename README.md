@@ -10,6 +10,21 @@ A modern PHP application built with native OOP architecture, running on FrankenP
 - Running PHP applications on FrankenPHP (a modern PHP app server built on Caddy)
 - Containerizing PHP applications with Docker
 
+## Documentation
+
+Step-by-step guides explaining every concept in the project:
+
+1. [Introduction](docs/01-introduction.md) — What this project is and why
+2. [Project Structure & Autoloading](docs/02-project-structure.md) — Directory layout, PSR-4, front controller
+3. [The Application Class](docs/03-application.md) — Singleton pattern, bootstrap, route registration
+4. [The Router](docs/04-router.md) — URL matching, dynamic parameters, middleware
+5. [Request & Response](docs/05-request-response.md) — HTTP abstraction layer
+6. [Controllers](docs/06-controllers.md) — Base controller, web & API controllers
+7. [Models](docs/07-models.md) — Data layer and CRUD operations
+8. [Views & Templates](docs/08-views.md) — Template rendering, layouts, output buffering
+9. [Docker & FrankenPHP Setup](docs/09-docker.md) — Dockerfile, Caddyfile, Docker Compose
+10. [Putting It All Together](docs/10-request-lifecycle.md) — Full request lifecycle walkthrough
+
 ## Features
 
 - Native PHP 8.2+ OOP architecture
