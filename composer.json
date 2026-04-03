@@ -1,0 +1,14 @@
+{
+    "name": "example/frankenphp-native",
+    "description": "Native PHP OOP application with FrankenPHP support",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

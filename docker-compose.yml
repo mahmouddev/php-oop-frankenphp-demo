@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/app
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      - SERVER_NAME=:80
+    restart: unless-stopped
+
+  # Development service with hot reload
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/app
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      - SERVER_NAME=:80
+    command: ["sh", "-c", "composer install --no-interaction && frankenphp run --config /app/Caddyfile --watch"]
+    profiles:
+      - dev
+
+volumes:
+  caddy_data:
+  caddy_config:

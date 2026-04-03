@@ -1,0 +1,27 @@
+{
+    # Enable FrankenPHP
+    frankenphp
+
+    # Use environment variable or default
+    auto_https off
+}
+
+:80 {
+    # Set the document root
+    root * /app/public
+
+    # Enable PHP handling
+    php
+
+    # Serve static files
+    file_server
+
+    # Compress responses
+    encode zstd gzip
+
+    # Log requests
+    log {
+        output stdout
+        format console
+    }
+}
