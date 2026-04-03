@@ -80,8 +80,8 @@ frankenphp-native/
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd frankenphp-native
+   git clone git@github.com:mahmouddev/php-oop-frankenphp-demo.git
+   cd php-oop-frankenphp-demo
    ```
 
 2. **Start the application**
