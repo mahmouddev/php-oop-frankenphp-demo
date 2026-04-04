@@ -5,29 +5,55 @@
 When a user visits `http://localhost:8080/api/users/2`, here's exactly what happens:
 
 ```
-Browser                    FrankenPHP/Caddy              PHP Application
-   |                            |                              |
-   |-- GET /api/users/2 ------>|                              |
-   |                            |-- routes to index.php ----->|
-   |                            |                              |
-   |                            |                     1. Autoloader loads classes
-   |                            |                     2. Application::getInstance()
-   |                            |                     3. Router registers routes
-   |                            |                     4. new Request() created
-   |                            |                     5. Router::dispatch()
-   |                            |                        - runs middleware
-   |                            |                        - matches /api/users/{id}
-   |                            |                        - extracts id = 2
-   |                            |                     6. ApiController::user()
-   |                            |                        - reads $request->getParam('id')
-   |                            |                        - calls User::find(2)
-   |                            |                        - returns $this->json(...)
-   |                            |                     7. Response::send()
-   |                            |                        - sets 200 status
-   |                            |                        - sets Content-Type: application/json
-   |                            |                        - outputs JSON body
-   |                            |                              |
-   |<-- 200 {"user": {...}} ---|<-----------------------------|
+ ┌─────────┐          ┌────────────────┐          ┌─────────────────┐
+ │ Browser │          │ FrankenPHP     │          │ PHP Application │
+ └────┬────┘          └───────┬────────┘          └────────┬────────┘
+      │                       │                            │
+      │  GET /api/users/2     │                            │
+      │──────────────────────>│                            │
+      │                       │                            │
+      │                       │  Route to index.php        │
+      │                       │───────────────────────────>│
+      │                       │                            │
+      │                       │                    ┌───────┴────────┐
+      │                       │                    │ 1. Load        │
+      │                       │                    │    autoloader  │
+      │                       │                    │ 2. Create App  │
+      │                       │                    │    (singleton) │
+      │                       │                    │ 3. Register    │
+      │                       │                    │    routes      │
+      │                       │                    └───────┬────────┘
+      │                       │                            │
+      │                       │                    ┌───────┴────────┐
+      │                       │                    │ 4. Create      │
+      │                       │                    │    Request     │
+      │                       │                    │ 5. Dispatch    │
+      │                       │                    │    - middleware │
+      │                       │                    │    - match URL │
+      │                       │                    │    - extract   │
+      │                       │                    │      id = 2    │
+      │                       │                    └───────┬────────┘
+      │                       │                            │
+      │                       │                    ┌───────┴────────┐
+      │                       │                    │ 6. Controller  │
+      │                       │                    │    - getParam  │
+      │                       │                    │    - find(2)   │
+      │                       │                    │    - json()    │
+      │                       │                    └───────┬────────┘
+      │                       │                            │
+      │                       │                    ┌───────┴────────┐
+      │                       │                    │ 7. Response    │
+      │                       │                    │    - status 200│
+      │                       │                    │    - headers   │
+      │                       │                    │    - JSON body │
+      │                       │                    └───────┬────────┘
+      │                       │                            │
+      │                       │  HTTP Response             │
+      │                       │<───────────────────────────│
+      │                       │                            │
+      │  200 {"user": {...}}  │                            │
+      │<──────────────────────│                            │
+      │                       │                            │
 ```
 
 ## Step-by-Step Walkthrough
