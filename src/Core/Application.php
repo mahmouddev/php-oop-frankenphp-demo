@@ -6,6 +6,7 @@ namespace App\Core;
 
 use App\Controllers\HomeController;
 use App\Controllers\ApiController;
+use App\Controllers\DbController;
 
 /**
  * Application
@@ -59,10 +60,7 @@ class Application
      */
     public static function getInstance(): self
     {
-        if (self::$instance === null) {
-            self::$instance = new self();
-        }
-        return self::$instance;
+        return self::$instance ??= new self();
     }
 
     /**
@@ -97,6 +95,10 @@ class Application
                 'php_version' => PHP_VERSION,
             ]);
         });
+
+        // Database teaching demos (Phase 1 of the ORM series)
+        $this->router->get('/db/raw', [DbController::class, 'raw']);
+        $this->router->get('/db/builder', [DbController::class, 'builder']);
     }
 
     /**
