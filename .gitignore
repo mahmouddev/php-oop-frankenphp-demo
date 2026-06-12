@@ -2,3 +2,21 @@
 composer.lock
 TEACHING_SCRIPT.md
 TEACHING_SCRIPT_AR.md
+
+# Local environment
+.env
+
+# SQLite database file (created at runtime)
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# Working artifacts (not committed)
+/linkedin/
+ORM_IMPLEMENTATION_PLAN.md
+LINKEDIN_SERIES_PLAN.md
+
+# OS / IDE
+.DS_Store
+/.claude/
+/.idea/
+/.vscode/
